@@ -11,7 +11,7 @@ export default async function SetupPage() {
       <div className="card space-y-4">
         <h1 className="text-xl font-bold text-deep">{t.ui.setupTitle}</h1>
         <p className="text-sm leading-relaxed text-muted">{t.ui.setupText}</p>
-        <pre className="overflow-x-auto rounded-lg bg-deep p-3 text-xs text-[#8fd6c6]" dir="ltr">
+        <pre className="overflow-x-auto rounded-lg bg-panel p-3 text-xs text-[#8fd6c6]" dir="ltr">
 {`NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 SUPABASE_SECRET_KEY=... (optional)`}

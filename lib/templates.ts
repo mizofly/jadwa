@@ -15,6 +15,8 @@ export interface Template {
   hint: { ar: string; en: string };
   /** Icon shown on the landing template cards (one glyph, no image dependency). */
   emoji: string;
+  /** Landing card photo (under public/, shipped with the app). Unit-tested to exist. */
+  image: string;
   category: string;
   inputs: AnalysisInputs;
 }
@@ -25,6 +27,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "عربة قهوة", en: "Coffee cart" },
     hint: { ar: "قهوة مختصة في الفعاليات والتجمعات", en: "Specialty coffee at events and gatherings" },
     emoji: "☕",
+    image: "/images/templates/coffee_cart.webp",
     category: "food",
     inputs: {
       price: 14,
@@ -43,6 +46,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "مخبز منزلي", en: "Home bakery" },
     hint: { ar: "كيك وحلويات بطلب مسبق عبر التواصل", en: "Cakes and desserts on pre-order via chat" },
     emoji: "🧁",
+    image: "/images/templates/home_bakery.webp",
     category: "food",
     inputs: {
       price: 85,
@@ -61,6 +65,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "متجر إلكتروني", en: "Online store" },
     hint: { ar: "منتجات عبر منصات التواصل والبيع", en: "Products sold through social and e-commerce platforms" },
     emoji: "🛒",
+    image: "/images/templates/online_store.webp",
     category: "retail",
     inputs: {
       price: 120,
@@ -79,6 +84,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "خدمات تنظيف", en: "Cleaning services" },
     hint: { ar: "مواعيد أسبوعية للمنازل والمكاتب", en: "Weekly home and office appointments" },
     emoji: "🧹",
+    image: "/images/templates/cleaning.webp",
     category: "services",
     inputs: {
       price: 180,
@@ -97,6 +103,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "دروس خصوصية", en: "Private tutoring" },
     hint: { ar: "حصص فردية أو مجموعات صغيرة عن بُعد", en: "One-to-one or small remote group sessions" },
     emoji: "📚",
+    image: "/images/templates/tutoring.webp",
     category: "education",
     inputs: {
       price: 100,
@@ -115,6 +122,7 @@ export const TEMPLATES: Template[] = [
     name: { ar: "تصوير احترافي", en: "Photography" },
     hint: { ar: "جلسات ومناسبات في نهاية الأسبوع", en: "Sessions and weekend events" },
     emoji: "📷",
+    image: "/images/templates/photography.webp",
     category: "services",
     inputs: {
       price: 900,

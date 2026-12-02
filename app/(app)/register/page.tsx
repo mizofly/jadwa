@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getDict } from "@/lib/i18n";
-import { supabaseConfigured } from "@/lib/supabase/server";
+import { getOptionalUser, supabaseConfigured } from "@/lib/supabase/server";
 import AuthForm from "@/components/AuthForm";
 
 export const metadata = { title: "إنشاء حساب" };
@@ -8,6 +8,8 @@ export const metadata = { title: "إنشاء حساب" };
 export default async function RegisterPage() {
   const { t } = await getDict();
   if (!supabaseConfigured) redirect("/setup");
+  // Already signed in: never show the register form again, go straight to the app.
+  if (await getOptionalUser()) redirect("/dashboard");
   return (
     <AuthForm
       mode="register"

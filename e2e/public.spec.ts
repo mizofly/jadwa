@@ -64,3 +64,32 @@ test("PWA assets are served", async ({ request }) => {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+test("landing ships its photos, starts in night mode and remembers the theme choice", async ({ page }) => {
+  await page.goto("/");
+  // Hero backdrop is a real photo, not a flat color.
+  await expect(page.locator('img[src*="hero"]').first()).toBeVisible();
+  // Template cards carry their photos.
+  await expect(page.getByRole("img", { name: "عربة قهوة" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "دروس خصوصية" })).toBeVisible();
+  // Night mode is the default on first visit.
+  await expect(page.locator("html")).toHaveClass(/(^| )dark( |$)/);
+  // The toggle switches to light...
+  await page.getByRole("button", { name: "تبديل الوضع الليلي" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/(^| )dark( |$)/);
+  // ...and the choice survives a reload.
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveClass(/(^| )dark( |$)/);
+});
+
+test("anonymous visitors never reach the app pages or the register form twice", async ({ page }) => {
+  // Register shows the setup notice when no backend is configured (like login).
+  await page.goto("/register");
+  await expect(page).toHaveURL(/\/setup$/);
+  // Protected pages bounce anonymous visitors to the setup notice as well.
+  for (const path of ["/dashboard", "/projects", "/settings"]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/setup$/);
+  }
+});
+

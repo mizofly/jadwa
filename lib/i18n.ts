@@ -10,7 +10,7 @@ import { cookies } from "next/headers";
 const en = {
   appName: "JADWA",
   tagline: "Feasibility analysis for small businesses, in numbers",
-  nav: { home: "Home", features: "Features", how: "How it works", about: "About", start: "Start now", dashboard: "Dashboard", projects: "Projects", settings: "Settings", help: "Help", login: "Log in", register: "Register", logout: "Log out", menu: "Menu" },
+  nav: { home: "Home", features: "Features", how: "How it works", about: "About", start: "Start now", dashboard: "Dashboard", projects: "Projects", settings: "Settings", help: "Help", login: "Log in", register: "Register", logout: "Log out", menu: "Menu", themeToggle: "Toggle dark mode" },
   home: {
     eyebrow: "Decisions backed by numbers",
     title1: "Know your numbers",
@@ -18,6 +18,7 @@ const en = {
     intro: "JADWA turns your business assumptions into clear numbers: breakeven point, payback period, profit horizon, and a prioritized list of risks with evidence and recommendations.",
     ctaPrimary: "Analyze your idea",
     ctaSecondary: "See how JADWA works",
+    heroImageAlt: "Emerald night gradient with a rising gold-touched chart line",
     capabilities: [
       ["Real feasibility engine", "Breakeven, contribution margin, payback and 24-month projections computed from your own assumptions."],
       ["Findings with evidence", "Every alert shows the exact numbers that triggered it, plus a practical recommendation."],
@@ -29,7 +30,7 @@ const en = {
     previewText: "The results page starts with a feasibility score, then the KPIs, then every finding ordered by severity.",
     sampleBadge: "Demonstration data — not a saved analysis",
     previewKpis: [["Breakeven", "500 units/month"], ["Monthly profit", "SAR 1,740"], ["Payback", "5 months"], ["Contribution", "SAR 5.80 / unit"]],
-    previewFindings: "Findings by severity",
+    previewFindings: "Key metrics",
     chartTitle: "Revenue vs costs — 24 months",
     chartRevenue: "Cumulative revenue",
     chartCosts: "Cumulative costs (incl. investment)",
@@ -71,7 +72,7 @@ type Dict = typeof en;
 const ar: Dict = {
   appName: "جَدوى",
   tagline: "تحليل جدوى المشاريع الصغيرة بالأرقام",
-  nav: { home: "الرئيسية", features: "المميزات", how: "كيف يعمل", about: "من نحن", start: "ابدأ الآن", dashboard: "لوحة التحكم", projects: "المشاريع", settings: "الإعدادات", help: "المساعدة", login: "تسجيل الدخول", register: "إنشاء حساب", logout: "تسجيل الخروج", menu: "القائمة" },
+  nav: { home: "الرئيسية", features: "المميزات", how: "كيف يعمل", about: "من نحن", start: "ابدأ الآن", dashboard: "لوحة التحكم", projects: "المشاريع", settings: "الإعدادات", help: "المساعدة", login: "تسجيل الدخول", register: "إنشاء حساب", logout: "تسجيل الخروج", menu: "القائمة", themeToggle: "تبديل الوضع الليلي" },
   home: {
     eyebrow: "قرارات مدعومة بالأرقام",
     title1: "اعرف أرقامك",
@@ -79,6 +80,7 @@ const ar: Dict = {
     intro: "تحوّل جَدوى افتراضات مشروعك إلى أرقام واضحة: نقطة التعادل، فترة استرداد رأس المال، أفق الأرباح، وقائمة مخاطر مرتبة بالأولوية مع الدليل والتوصية.",
     ctaPrimary: "حلّل فكرتك",
     ctaSecondary: "اكتشف كيف تعمل جَدوى",
+    heroImageAlt: "تدرّج ليلي زمرديّ يتخلله خط بياني صاعد بلمسات ذهبية",
     capabilities: [
       ["محرك جدوى حقيقي", "نقطة التعادل وهامش المساهمة والاسترداد وإسقاط 24 شهرًا محسوبة من افتراضاتك أنت."],
       ["نتائج بأدلة رقمية", "كل تنبيه يعرض الأرقام التي أطلقته بالضبط مع توصية عملية قابلة للتنفيذ."],
@@ -90,7 +92,7 @@ const ar: Dict = {
     previewText: "تبدأ صفحة النتائج بدرجة الجدوى، ثم المؤشرات، ثم كل نتيجة مرتبة حسب الخطورة.",
     sampleBadge: "بيانات توضيحية — ليست تحليلًا محفوظًا",
     previewKpis: [["نقطة التعادل", "500 وحدة/شهر"], ["ربح شهري", "1,740 ر.س"], ["استرداد رأس المال", "5 أشهر"], ["هامش المساهمة", "5.80 ر.س / وحدة"]],
-    previewFindings: "النتائج حسب الخطورة",
+    previewFindings: "المؤشرات الرئيسية",
     chartTitle: "الإيرادات مقابل التكاليف — 24 شهرًا",
     chartRevenue: "الإيرادات المتراكمة",
     chartCosts: "التكاليف المتراكمة (مع الاستثمار)",

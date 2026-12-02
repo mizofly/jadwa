@@ -34,3 +34,15 @@ export async function requireUser() {
   if (!data.user) redirect("/login");
   return { supabase, user: data.user };
 }
+
+/**
+ * The verified user when a session exists, or null. Use for pages that adapt to
+ * both visitors (e.g. the landing CTAs) instead of redirecting, so a signed-in
+ * user is never pushed to a login or register screen again.
+ */
+export async function getOptionalUser() {
+  if (!supabaseConfigured) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  return data.user ?? null;
+}
