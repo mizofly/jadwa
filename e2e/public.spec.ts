@@ -1,0 +1,56 @@
+import { expect, test } from "@playwright/test";
+
+// Public-page smoke tests against the production build. No Supabase project is
+// configured in this run (see playwright.config.ts), so protected pages show
+// the setup notice instead of the login form.
+
+test("homepage is Arabic RTL by default and has no horizontal scroll", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("اعرف أرقامك");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+});
+
+test("language switch turns the page English and LTR", async ({ page }, info) => {
+  await page.goto("/");
+  if (info.project.name === "mobile") {
+    await page.getByRole("button", { name: "القائمة" }).click();
+  }
+  await page.getByRole("button", { name: "Switch language" }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know your numbers");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+});
+
+test("the six templates are listed on the landing page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "عربة قهوة" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مخبز منزلي" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "دروس خصوصية" })).toBeVisible();
+});
+
+test("the help page explains the five formulas", async ({ page }) => {
+  await page.goto("/help");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("كيف تحسب جَدوى خطتك");
+  await expect(page.getByText("هامش المساهمة").first()).toBeVisible();
+});
+
+test("login redirects to the setup notice when no backend is configured", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page).toHaveURL(/\/setup$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("الإعداد غير مكتمل");
+});
+
+test("health endpoint reports status without exposing anything", async ({ request }) => {
+  const res = await request.get("/api/health");
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toEqual({ status: "ok", supabase: false });
+});
+
+test("PWA assets are served", async ({ request }) => {
+  for (const path of ["/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/offline.html", "/sw.js"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});

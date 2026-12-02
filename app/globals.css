@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* JADWA design tokens: light paper background, deep emerald ink, gold accents. */
+@theme {
+  --color-paper: #f4f6f2;
+  --color-surface: #ffffff;
+  --color-deep: #0a3d32;
+  --color-deep-2: #0f5546;
+  --color-emerald: #0e7c66;
+  --color-emerald-strong: #0a5c4c;
+  --color-emerald-soft: #e3f2ed;
+  --color-gold: #c9a227;
+  --color-gold-soft: #faf3df;
+  --color-ink: #1d2a24;
+  --color-muted: #5c6f66;
+  --color-line: #dbe4de;
+  --color-danger: #b3392e;
+  --color-danger-soft: #fdeeec;
+  --color-warn: #b97a0f;
+  --color-warn-soft: #fdf3df;
+  --color-ok: #2e7d32;
+  --font-sans: var(--font-plex), "Segoe UI", Tahoma, sans-serif;
+
+  /* Elevation: soft paper shadows. */
+  --shadow-e1: 0 1px 2px rgb(16 42 34 / 0.06);
+  --shadow-e2: 0 10px 28px -16px rgb(16 42 34 / 0.25);
+  --shadow-e3: 0 24px 60px -30px rgb(16 42 34 / 0.35);
+
+  /* One easing and two durations, so motion feels like one system. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-slow: 420ms;
+
+  --animate-rise: rise var(--duration-slow) var(--ease-out-soft) both;
+  --animate-fade: fade var(--duration-slow) var(--ease-out-soft) both;
+  --animate-pop: pop var(--duration-fast) var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Bars and rings animate their own length, so no JavaScript is needed. */
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes draw-ring {
+    from { stroke-dashoffset: var(--ring-circumference); }
+    to { stroke-dashoffset: var(--ring-offset); }
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  /* A faint emerald wash so flat light areas are not dead flat. */
+  background-image: radial-gradient(50rem 26rem at 90% -8%, color-mix(in oklab, var(--color-emerald) 6%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Shared building blocks kept as plain CSS classes so pages stay readable. */
+@layer components {
+  /* --- Surfaces --- */
+  .card {
+    @apply rounded-xl border border-line bg-surface p-5 shadow-e1;
+  }
+  .card-hover {
+    @apply transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-e2;
+  }
+
+  /* --- Buttons --- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-deep px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-deep-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald/40 bg-surface px-4 py-2.5 text-sm font-semibold text-emerald-strong transition hover:border-emerald hover:bg-emerald-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-danger/30 bg-surface px-3 py-2 text-sm font-semibold text-danger transition hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  /* --- Forms --- */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink shadow-e1 outline-none transition placeholder:text-muted/70 focus:border-emerald focus:ring-2 focus:ring-emerald/25;
+  }
+  .hint {
+    @apply mt-1 text-xs text-muted;
+  }
+
+  /* --- Typography --- */
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-deep sm:text-3xl;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-muted;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-emerald;
+  }
+
+  /* --- Tables --- */
+  .data-table {
+    @apply w-full border-collapse text-sm;
+    & th {
+      @apply border-b border-line bg-paper px-3 py-2.5 text-start font-bold text-deep;
+    }
+    & td {
+      @apply border-b border-line px-3 py-2.5;
+    }
+    & tbody tr:hover {
+      @apply bg-emerald-soft/40;
+    }
+  }
+}
