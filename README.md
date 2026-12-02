@@ -74,16 +74,6 @@ tests/  e2e/         automated tests
 docs/                documentation
 ```
 
-## Team division (3 students)
-
-The work is split into three clear roles with file-level ownership — see [docs/team-division.md](docs/team-division.md).
-
-| Role | Student | Owns |
-|------|---------|------|
-| Frontend & UX | Student A | Landing page, app pages, components, i18n/RTL, PWA, accessibility |
-| Engine & Backend | Student B | Feasibility engine, finding rules, validation, database schema + RLS, server actions |
-| Reports, QA & Deployment | Student C | PDF reports, unit tests, e2e tests, CI workflow, Vercel deployment, documentation |
-
 ## Documentation
 
 - [Requirements & checklist](docs/requirements.md) · [Architecture](docs/architecture.md) · [The engine](docs/engine.md)
