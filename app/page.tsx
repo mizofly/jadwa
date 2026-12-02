@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { getDict } from "@/lib/i18n";
 import { TEMPLATES } from "@/lib/templates";
+import { categoryLabel } from "@/lib/validation";
 import { computeMetrics, type AnalysisInputs } from "@/lib/engine";
 import { buildFindings } from "@/lib/findings";
 import { feasibilityScore, SEVERITY_ORDER } from "@/lib/scoring";
 import { formatMoney, formatMonths, formatUnits } from "@/lib/format";
+import BreakevenChart from "@/components/BreakevenChart";
+import { ScoreRing } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 
 /**
@@ -16,16 +19,18 @@ export default async function LandingPage() {
   const { lang, t } = await getDict();
 
   // A real run of the engine on a small food-business example, for the preview.
+  // Modest monthly growth so the revenue line visibly crosses the cost line
+  // inside the 24-month horizon (the break-even moment on the chart).
   const demoInputs: AnalysisInputs = {
     price: 10,
     variable_cost: 4,
     fixed_costs: 2900,
     initial_investment: 8700,
     units_per_month: 560,
-    growth_pct: 0,
+    growth_pct: 4,
     months: 24,
     fees_pct: 2,
-    capacity: 1200,
+    capacity: 1500,
   };
   const demo = computeMetrics(demoInputs);
   const demoFindings = buildFindings(demoInputs, demo, "SAR");
@@ -47,10 +52,11 @@ export default async function LandingPage() {
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">{t.home.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/register" className="btn-accent px-6 py-3 text-base">
+              <Link href="/register" className="btn-hero px-7 py-3.5 text-base">
                 {t.home.ctaPrimary}
+                <span aria-hidden>{lang === "ar" ? "←" : "→"}</span>
               </Link>
-              <Link href="/#how" className="btn-secondary px-6 py-3 text-base">
+              <Link href="/#how" className="btn-ghost px-6 py-3 text-base">
                 {t.home.ctaSecondary}
               </Link>
             </div>
@@ -126,43 +132,39 @@ export default async function LandingPage() {
                     </div>
                   ))}
                 </div>
-                {/* Mini cumulative-profit chart of the demo analysis. */}
-                <svg viewBox="0 0 560 150" className="mt-5 w-full" role="img" aria-label="cumulative profit">
-                  <rect x="28" y="10" width="512" height="108" fill="var(--color-emerald-soft)" opacity="0.35" rx="6" />
-                  <line x1="28" y1="92" x2="540" y2="92" stroke="var(--color-line)" />
-                  <path
-                    d={demo.series.map((p, i) => `${i === 0 ? "M" : "L"}${(28 + (i * 512) / 23).toFixed(1)},${(92 - (p.cumulative / demo.series[23].cumulative) * 78).toFixed(1)}`).join(" ")}
-                    fill="none"
-                    stroke="var(--color-emerald)"
-                    strokeWidth="2.5"
-                  />
-                  <circle cx={28 + (23 * 512) / 23} cy="14" r="4" fill="var(--color-deep)" />
-                </svg>
+                {/* Live revenue-vs-costs chart of the same demo analysis. */}
+                <h3 className="mb-1 mt-6 text-sm font-bold uppercase tracking-wide text-muted">{t.home.chartTitle}</h3>
+                <BreakevenChart
+                  inputs={demoInputs}
+                  metrics={demo}
+                  lang={lang}
+                  labels={{ revenue: t.home.chartRevenue, costs: t.home.chartCosts, breakeven: t.home.chartBreakeven }}
+                />
               </div>
             </Reveal>
 
             <Reveal delay={140}>
               <div className="card flex flex-col justify-between bg-deep text-white">
                 <div>
-                  <p className="text-sm text-white/70">{t.analysis.score}</p>
-                  <p className="mt-2 text-6xl font-bold tabular-nums">
-                    {demoScore.score}
-                    <span className="text-2xl font-semibold text-white/60">/100</span>
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#e7c96a]">
-                    {demoScore.grade} — {lang === "ar" ? demoScore.label.ar : demoScore.label.en}
-                  </p>
+                  <ScoreRing
+                    dark
+                    score={demoScore.score}
+                    grade={demoScore.grade}
+                    label={t.analysis.score}
+                    caption={lang === "ar" ? demoScore.label.ar : demoScore.label.en}
+                    size={148}
+                  />
                 </div>
                 <ul className="mt-6 space-y-2 text-sm text-white/85">
                   {SEVERITY_ORDER.filter((s) => s !== "info").map((s) => (
                     <li key={s} className="flex items-center gap-2">
                       <span aria-hidden className="inline-block size-2 rounded-full" style={{ background: s === "critical" ? "#e57368" : s === "high" ? "#e8a06a" : s === "medium" ? "#e7c96a" : "#8fd6c6" }} />
-                      {t.severity[s]}: {severityCount(s)}
+                      {t.severity[s]}: <span className="font-bold tabular-nums">{severityCount(s)}</span>
                     </li>
                   ))}
                   <li className="flex items-center gap-2">
                     <span aria-hidden className="inline-block size-2 rounded-full bg-white/40"> </span>
-                    {t.analysis.good}: {goods.length}
+                    {t.analysis.good}: <span className="font-bold tabular-nums">{goods.length}</span>
                   </li>
                 </ul>
               </div>
@@ -182,18 +184,30 @@ export default async function LandingPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TEMPLATES.map((tpl, i) => (
               <Reveal key={tpl.key} delay={i * 60}>
-                <div className="card card-hover h-full">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-bold text-deep">{tpl.name.ar}</h3>
-                  <span className="whitespace-nowrap rounded-md bg-emerald-soft px-2 py-0.5 text-xs font-semibold text-emerald-strong" dir="ltr">
-                    {Math.round(tpl.inputs.units_per_month * tpl.inputs.price).toLocaleString("en-US")} / mo
+                {/* Whole card is the link: one click starts the trial with this template. */}
+                <Link href="/register" className="card card-hover group block h-full">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-soft text-xl">
+                        {tpl.emoji}
+                      </span>
+                      <div>
+                        <h3 className="font-bold text-deep">{lang === "ar" ? tpl.name.ar : tpl.name.en}</h3>
+                        <span className="mt-0.5 inline-block rounded bg-paper px-1.5 py-0.5 text-[0.68rem] font-semibold text-muted">
+                          {categoryLabel(tpl.category, lang)}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="whitespace-nowrap rounded-md bg-emerald-soft px-2 py-0.5 text-xs font-semibold tabular-nums text-emerald-strong">
+                      {formatMoney(tpl.inputs.units_per_month * tpl.inputs.price, "SAR", lang)}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm text-muted">{lang === "ar" ? tpl.hint.ar : tpl.hint.en}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-strong transition-all duration-200 group-hover:gap-2">
+                    {t.home.tryTemplate}
+                    <span aria-hidden>{lang === "ar" ? "←" : "→"}</span>
                   </span>
-                </div>
-                  <p className="mt-2 text-sm text-muted">{tpl.hint.ar}</p>
-                  <p className="mt-3 text-xs text-muted" dir="ltr">
-                    {tpl.name.en}
-                  </p>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>

@@ -63,12 +63,14 @@ export function ScoreRing({
   label,
   caption,
   size = 132,
+  dark = false,
 }: {
   score: number;
   grade: string;
   label: string;
   caption: string;
   size?: number;
+  dark?: boolean;
 }) {
   const stroke = 10;
   const radius = (size - stroke) / 2;
@@ -80,7 +82,7 @@ export function ScoreRing({
     <figure className="flex items-center gap-5">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${label}: ${score} / 100`}>
-          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--color-emerald-soft)" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={dark ? "rgba(255,255,255,0.16)" : "var(--color-emerald-soft)"} strokeWidth={stroke} />
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -104,18 +106,18 @@ export function ScoreRing({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-bold tabular-nums" style={{ color }}>
+          <span className={`text-3xl font-bold tabular-nums ${dark ? "text-white" : ""}`} style={dark ? undefined : { color }}>
             {score}
           </span>
-          <span className="text-[0.65rem] tracking-widest text-muted">/ 100</span>
+          <span className={`text-[0.65rem] tracking-widest ${dark ? "text-white/60" : "text-muted"}`}>/ 100</span>
         </div>
       </div>
       <figcaption>
-        <div className="text-sm text-muted">{label}</div>
-        <div className="text-2xl font-bold" style={{ color }}>
+        <div className={`text-sm ${dark ? "text-white/70" : "text-muted"}`}>{label}</div>
+        <div className="text-2xl font-bold" style={{ color: dark ? "#e7c96a" : color }}>
           {grade}
         </div>
-        <p className="mt-1 max-w-[18rem] text-sm text-muted">{caption}</p>
+        <p className={`mt-1 max-w-[18rem] text-sm ${dark ? "text-white/80" : "text-muted"}`}>{caption}</p>
       </figcaption>
     </figure>
   );

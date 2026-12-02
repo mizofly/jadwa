@@ -208,7 +208,7 @@ export async function buildReport(a: LoadedAnalysis): Promise<Uint8Array> {
   text(cover, `/100  Grade ${a.grade}`, W - M - 138 + bold.widthOfTextAtSize(`${a.score}`, 30) + 6, H - 455, 10, font, hex("#8fd6c6"));
   box(cover, M, 70, CONTENT_W, 0.75, C.deep2);
   text(cover, "CONFIDENTIAL", M, 52, 9, bold, hex("#e7c96a"));
-  text(cover, "Prepared by JADWA - Computing Diploma graduation project. For the project owner only.", M, 38, 8, font, hex("#9fc4b8"));
+  text(cover, "Prepared by JADWA - Computer-Program Diploma graduation project. For the project owner only.", M, 38, 8, font, hex("#9fc4b8"));
 
   // ======================= 2. CONTENTS (filled at the end) =======================
   const tocPage = newPage("Contents");

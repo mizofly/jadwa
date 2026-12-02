@@ -24,6 +24,13 @@ describe("TEMPLATES", () => {
     }
   });
 
+  it("gives every template a landing icon and a category badge", () => {
+    for (const t of TEMPLATES) {
+      expect(t.emoji).toMatch(/\p{Extended_Pictographic}/u);
+      expect(t.category.trim().length).toBeGreaterThan(0);
+    }
+  });
+
   it("produces computable, finite metrics for every template", () => {
     for (const t of TEMPLATES) {
       const m = computeMetrics(t.inputs);

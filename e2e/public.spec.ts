@@ -31,6 +31,16 @@ test("the six templates are listed on the landing page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "دروس خصوصية" })).toBeVisible();
 });
 
+test("the landing preview shows the live chart, the score gauge and clickable template cards", async ({ page }) => {
+  await page.goto("/");
+  // Revenue-vs-costs chart and the radial score gauge both render.
+  await expect(page.locator('svg[role="img"][aria-label*="الإيرادات المتراكمة"]')).toBeVisible();
+  await expect(page.locator('svg[role="img"][aria-label^="درجة الجدوى"]')).toBeVisible();
+  // Template cards are links that start the trial, and carry no English name in Arabic.
+  await expect(page.getByRole("link", { name: "جرّب هذا القالب" }).first()).toBeVisible();
+  await expect(page.getByText("Coffee cart")).toHaveCount(0);
+});
+
 test("the help page explains the five formulas", async ({ page }) => {
   await page.goto("/help");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("كيف تحسب جَدوى خطتك");

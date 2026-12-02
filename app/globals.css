@@ -83,6 +83,15 @@ body {
   .btn-accent {
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
   }
+  /* The one conversion action of the hero: gold, bold, lifted, softly glowing —
+     visually louder than every other button on the page. */
+  .btn-hero {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink shadow-[0_12px_30px_-12px_rgb(201_162_39_/_0.65)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+  }
+  /* Quiet alternative next to it, so the eye lands on the hero button first. */
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald/25 bg-transparent px-4 py-2.5 text-sm font-semibold text-emerald-strong transition hover:border-emerald hover:bg-emerald-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
+  }
   .btn-secondary {
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald/40 bg-surface px-4 py-2.5 text-sm font-semibold text-emerald-strong transition hover:border-emerald hover:bg-emerald-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
   }

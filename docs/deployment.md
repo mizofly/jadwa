@@ -30,6 +30,18 @@ platforms have free tiers sufficient for a graduation project.
 - Register an account, create a project, run an analysis from the coffee-cart template, and download the PDF.
 - The GitHub Actions workflow (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests and build on every pull request before it merges.
 
+## Troubleshooting: "permission denied" on every table (SQL error 42501)
+
+If the app authenticates fine (register / login work) but saving anything fails
+with "تعذر حفظ المشروع" and the Supabase logs show
+`42501 permission denied for table projects`, the schema was applied by a role
+whose default privileges do not include the API roles. Run
+`supabase/migrations/20261202190000_api_grants.sql` once in the Supabase SQL
+editor — it grants the standard privileges to `anon`, `authenticated` and
+`service_role`. Row Level Security remains the guard: the tables stay protected
+by their policies. Fresh projects that run the initial schema in the SQL editor
+normally get these grants automatically and never need this step.
+
 ## Local development
 
 ```bash

@@ -30,6 +30,11 @@ const en = {
     sampleBadge: "Demonstration data — not a saved analysis",
     previewKpis: [["Breakeven", "500 units/month"], ["Monthly profit", "SAR 1,740"], ["Payback", "5 months"], ["Contribution", "SAR 5.80 / unit"]],
     previewFindings: "Findings by severity",
+    chartTitle: "Revenue vs costs — 24 months",
+    chartRevenue: "Cumulative revenue",
+    chartCosts: "Cumulative costs (incl. investment)",
+    chartBreakeven: "Break-even",
+    tryTemplate: "Try this template",
     templatesEyebrow: "Start faster",
     templatesTitle: "Six ready templates",
     templatesText: "Pick a template, adjust the numbers to your case, and run the analysis. Every value stays editable.",
@@ -42,7 +47,7 @@ const en = {
       ["Act and compare", "Fix the biggest alert, re-run the analysis and compare both runs side by side."],
     ],
     aboutTitle: "About JADWA",
-    aboutText: "JADWA is a Computing Diploma graduation project. It supports small and home businesses with simple, explainable financial analysis; it is not accounting software, and a high score does not guarantee success.",
+    aboutText: "JADWA is a Computer-Program Diploma graduation project. It supports small and home businesses with simple, explainable financial analysis; it is not accounting software, and a high score does not guarantee success.",
     finalTitle: "Test your idea before you pay for it",
     finalText: "Create an account, save your project, and get your first evidence-based feasibility report.",
   },
@@ -58,7 +63,7 @@ const en = {
   severity: { critical: "Critical", high: "High", medium: "Medium", low: "Low", info: "Informational" },
   status: { alert: "Alert", watch: "Watch", good: "Healthy", note: "Note" },
   gradeLabels: { A: "Excellent", B: "Good", C: "Fair", D: "Weak", F: "Not viable" },
-  footer: "JADWA — Computing Diploma graduation project. Decision support for small businesses; not financial advice.",
+  footer: "JADWA — Computer-Program Diploma graduation project. Decision support for small businesses; not financial advice.",
 };
 
 type Dict = typeof en;
@@ -86,6 +91,11 @@ const ar: Dict = {
     sampleBadge: "بيانات توضيحية — ليست تحليلًا محفوظًا",
     previewKpis: [["نقطة التعادل", "500 وحدة/شهر"], ["ربح شهري", "1,740 ر.س"], ["استرداد رأس المال", "5 أشهر"], ["هامش المساهمة", "5.80 ر.س / وحدة"]],
     previewFindings: "النتائج حسب الخطورة",
+    chartTitle: "الإيرادات مقابل التكاليف — 24 شهرًا",
+    chartRevenue: "الإيرادات المتراكمة",
+    chartCosts: "التكاليف المتراكمة (مع الاستثمار)",
+    chartBreakeven: "نقطة التعادل",
+    tryTemplate: "جرّب هذا القالب",
     templatesEyebrow: "بداية أسرع",
     templatesTitle: "ستة قوالب جاهزة",
     templatesText: "اختر قالبًا وعدّل الأرقام على حالتك ثم شغّل التحليل. كل قيمة قابلة للتعديل.",
@@ -98,7 +108,7 @@ const ar: Dict = {
       ["تعامل وقارن", "عالج أهم تنبيه وأعد التحليل وقارن النسختين جنبًا إلى جنب."],
     ],
     aboutTitle: "من نحن",
-    aboutText: "جَدوى مشروع تخرج لدبلوم الحوسبة يدعم أصحاب المشاريع الصغيرة والمنزلية بتحليل مالي بسيط وقابل للشرح؛ وليست برنامج محاسبة، والدرجة العالية لا تضمن النجاح.",
+    aboutText: "جَدوى مشروع تخرج لدبلوم برنامج الحاسب يدعم أصحاب المشاريع الصغيرة والمنزلية بتحليل مالي بسيط وقابل للشرح؛ وليست برنامج محاسبة، والدرجة العالية لا تضمن النجاح.",
     finalTitle: "اختبر فكرتك قبل أن تدفع ثمنها",
     finalText: "أنشئ حسابًا واحفظ مشروعك واحصل على أول تقرير جدوى مبني على أرقامك.",
   },
@@ -114,7 +124,7 @@ const ar: Dict = {
   severity: { critical: "حرجة", high: "عالية", medium: "متوسطة", low: "منخفضة", info: "معلوماتية" },
   status: { alert: "تنبيه", watch: "انتباه", good: "سليم", note: "معلومة" },
   gradeLabels: { A: "ممتاز", B: "جيد", C: "مقبول", D: "ضعيف", F: "غير مجدٍ" },
-  footer: "جَدوى — مشروع تخرج دبلوم الحوسبة. أداة دعم قرار للمشاريع الصغيرة وليست مشورة مالية.",
+  footer: "جَدوى — مشروع تخرج دبلوم برنامج الحاسب. أداة دعم قرار للمشاريع الصغيرة وليست مشورة مالية.",
 };
 
 export type Lang = "en" | "ar";
