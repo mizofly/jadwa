@@ -28,20 +28,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={plex.variable}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={plex.variable} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col antialiased">
         {/*
-          Marks the page as "JavaScript is running" before the content paints, so
-          the scroll-reveal CSS may hide sections. Without JavaScript the class is
-          never added and every section stays visible.
+          Two classes before first paint, in one tiny script:
+          1. "js": marks that JavaScript is running, so the scroll-reveal CSS
+             may hide sections (without it every section stays visible).
+          2. "dark": the night theme. Stored choice wins; first visit starts
+             dark — the emerald-and-gold night look is JADWA's signature.
+          Running before paint is what prevents a light flash on load.
         */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:rounded focus:bg-deep focus:p-2 focus:text-white">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if((localStorage.getItem('jadwa-theme')||'dark')==='dark')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')};document.documentElement.classList.add('js')`,
+          }}
+        />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:rounded focus:bg-panel focus:p-2 focus:text-white">
           {lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
         </a>
-        <SiteHeader lang={lang} loggedIn={loggedIn} t={t.nav} appName={t.appName} />
+        <SiteHeader lang={lang} loggedIn={loggedIn} t={t.nav} appName={t.appName} themeToggleLabel={t.nav.themeToggle} />
         <main id="main" className="flex-1">{children}</main>
-        <footer className="border-t border-line bg-deep text-white/85">
+        <footer className="border-t border-line bg-panel text-white/85">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
             <div className="max-w-sm space-y-2">
               <p className="text-lg font-bold text-white">

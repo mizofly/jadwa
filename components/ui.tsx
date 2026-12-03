@@ -6,7 +6,7 @@ const severityStyle: Record<Severity, string> = {
   high: "bg-[#c15a1b] text-white ring-[#c15a1b]/40",
   medium: "bg-gold text-ink ring-gold/40",
   low: "bg-[#3b7ea1] text-white ring-[#3b7ea1]/40",
-  info: "bg-deep-2 text-white ring-deep-2/40",
+  info: "bg-panel-2 text-white ring-panel-2/40",
 };
 
 export function SeverityBadge({ severity, label }: { severity: Severity; label: string }) {
@@ -40,7 +40,7 @@ export function StatusText({ status, label }: { status: Finding["status"]; label
 export function Stat({ label, value, accent = "emerald" }: { label: string; value: string | number; accent?: "emerald" | "gold" | "danger" | "muted" }) {
   const accents = {
     emerald: { rule: "from-emerald to-transparent", text: "text-emerald-strong" },
-    gold: { rule: "from-gold to-transparent", text: "text-[#8a6100]" },
+    gold: { rule: "from-gold to-transparent", text: "text-gold-ink" },
     danger: { rule: "from-danger to-transparent", text: "text-danger" },
     muted: { rule: "from-line to-transparent", text: "text-ink" },
   }[accent];
@@ -109,15 +109,15 @@ export function ScoreRing({
           <span className={`text-3xl font-bold tabular-nums ${dark ? "text-white" : ""}`} style={dark ? undefined : { color }}>
             {score}
           </span>
-          <span className={`text-[0.65rem] tracking-widest ${dark ? "text-white/60" : "text-muted"}`}>/ 100</span>
+          <span className={`text-[0.65rem] tracking-widest ${dark ? "text-white/75" : "text-muted"}`}>/ 100</span>
         </div>
       </div>
       <figcaption>
-        <div className={`text-sm ${dark ? "text-white/70" : "text-muted"}`}>{label}</div>
+        <div className={`text-sm ${dark ? "text-white/85" : "text-muted"}`}>{label}</div>
         <div className="text-2xl font-bold" style={{ color: dark ? "#e7c96a" : color }}>
           {grade}
         </div>
-        <p className={`mt-1 max-w-[18rem] text-sm ${dark ? "text-white/80" : "text-muted"}`}>{caption}</p>
+        <p className={`mt-1 max-w-[18rem] text-sm ${dark ? "text-white/90" : "text-muted"}`}>{caption}</p>
       </figcaption>
     </figure>
   );

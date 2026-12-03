@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { TEMPLATES, templateByKey } from "@/lib/templates";
 import { computeMetrics } from "@/lib/engine";
 import { buildFindings } from "@/lib/findings";
@@ -12,6 +14,13 @@ describe("TEMPLATES", () => {
   it("looks templates up by key", () => {
     expect(templateByKey("coffee_cart")?.name.ar).toBe("عربة قهوة");
     expect(templateByKey("nope")).toBeNull();
+  });
+
+  it("ships a landing photo for every template, and the file really exists", () => {
+    for (const t of TEMPLATES) {
+      expect(t.image).toMatch(new RegExp(`^/images/templates/${t.key}\\.webp$`));
+      expect(fs.existsSync(path.join(process.cwd(), "public", t.image))).toBe(true);
+    }
   });
 
   it("fills every analysis field with in-range values", () => {

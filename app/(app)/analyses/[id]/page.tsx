@@ -92,7 +92,7 @@ export default async function AnalysisPage({ params }: { params: Promise<{ id: s
         {/* Severity summary strip */}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {SEVERITY_ORDER.map((s) => (
-            <div key={s} className={`rounded-lg px-3 py-2 text-sm font-semibold ${counts[s] > 0 ? "bg-white ring-1 ring-line" : "bg-paper text-muted"}`}>
+            <div key={s} className={`rounded-lg px-3 py-2 text-sm font-semibold ${counts[s] > 0 ? "bg-surface ring-1 ring-line" : "bg-paper text-muted"}`}>
               <span className="me-1.5 inline-block size-2 rounded-full" style={{ background: s === "critical" ? "#b3392e" : s === "high" ? "#c15a1b" : s === "medium" ? "#c9a227" : s === "low" ? "#3b7ea1" : "#5c6f66" }} />
               {t.severity[s]} ({counts[s]})
             </div>

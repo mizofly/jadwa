@@ -42,6 +42,13 @@ export default function BreakevenChart({
 
   // First month where cumulative revenue covers cumulative costs (break-even).
   const beIdx = cumRev.findIndex((v, i) => v >= cumCost[i]);
+  // The break-even label sits in its own opaque badge, lifted clear above the
+  // crossing, so it never overlaps the chart lines.
+  const beText = beIdx >= 0 ? `${labels.breakeven}: ${metrics.series[beIdx].month}` : "";
+  const beW = beText.length * 6.4 + 14;
+  const beRight = beIdx >= 0 && px(beIdx) > W * 0.72; // flip the badge on the right side
+  const beX = beRight ? px(beIdx) - 10 : px(beIdx) + 10;
+  const beY = beIdx >= 0 ? Math.max(py(cumCost[beIdx]) - 24, PAD.top + 6) : 0;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * yMax);
   const monthTicks = [0, Math.round((n - 1) / 4), Math.round((n - 1) / 2), Math.round(((n - 1) * 3) / 4), n - 1];
 
@@ -80,25 +87,50 @@ export default function BreakevenChart({
           </g>
         ))}
 
-        {/* revenue area + line, then the costs line */}
-        <path d={revArea} fill="url(#revFill)" />
-        <path d={revLine} fill="none" stroke="var(--color-emerald)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-        <path d={costLine} fill="none" stroke="var(--color-danger)" strokeWidth="2" strokeDasharray="1 0" strokeLinejoin="round" strokeLinecap="round" />
+        {/* revenue area + line, then the costs line; both lines draw themselves
+            (pathLength=1 + dash-offset animation), the revenue line glows */}
+        <path d={revArea} fill="url(#revFill)" className="animate-fill-in" />
+        <path
+          d={revLine}
+          fill="none"
+          stroke="var(--color-emerald)"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={1}
+          className="animate-draw-line"
+          style={{ filter: "drop-shadow(0 0 5px color-mix(in oklab, var(--color-emerald) 50%, transparent))" }}
+        />
+        <path
+          d={costLine}
+          fill="none"
+          stroke="var(--color-danger)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={1}
+          className="animate-draw-line"
+          style={{ animationDelay: "0.3s" }}
+        />
 
-        {/* break-even crossing marker */}
+        {/* break-even crossing marker: pulsing gold halo, opaque badge label */}
         {beIdx >= 0 && (
           <g>
+            <circle cx={px(beIdx)} cy={py(cumCost[beIdx])} r="10" fill="var(--color-gold)" opacity="0.22" className="animate-pulse-soft" />
             <circle cx={px(beIdx)} cy={py(cumCost[beIdx])} r="5" fill="var(--color-gold)" stroke="var(--color-surface)" strokeWidth="1.5" />
             <line x1={px(beIdx)} y1={py(cumCost[beIdx]) + 5} x2={px(beIdx)} y2={PAD.top + innerH} stroke="var(--color-gold)" strokeWidth="1" strokeDasharray="4 3" />
+            <rect x={beRight ? beX - beW : beX} y={beY - 13} width={beW} height="19" rx="6" fill="var(--color-surface)" stroke="var(--color-line)" strokeWidth="1" />
             <text
-              x={Math.min(px(beIdx) + 8, W - PAD.right - 4)}
-              y={Math.max(py(cumCost[beIdx]) - 9, 12)}
-              textAnchor={px(beIdx) > W * 0.72 ? "end" : "start"}
+              x={beRight ? beX - 7 : beX + 7}
+              y={beY}
+              textAnchor={beRight ? "end" : "start"}
               fontSize="10.5"
               fontWeight="700"
               fill="var(--color-deep)"
             >
-              {labels.breakeven}: {metrics.series[beIdx].month}
+              {beText}
             </text>
           </g>
         )}

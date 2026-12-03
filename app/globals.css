@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
-/* JADWA design tokens: light paper background, deep emerald ink, gold accents. */
+/* Class-based dark mode: the no-flash script in the root layout adds .dark
+   to <html> before first paint, the toggle flips it afterwards. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* JADWA design tokens: light paper background, deep emerald ink, gold accents.
+   The .dark block below only re-maps values, never re-declares structure, so
+   every page follows the theme automatically. */
 @theme {
   --color-paper: #f4f6f2;
   --color-surface: #ffffff;
@@ -11,6 +17,7 @@
   --color-emerald-soft: #e3f2ed;
   --color-gold: #c9a227;
   --color-gold-soft: #faf3df;
+  --color-gold-ink: #8a6100;
   --color-ink: #1d2a24;
   --color-muted: #5c6f66;
   --color-line: #dbe4de;
@@ -19,6 +26,11 @@
   --color-warn: #b97a0f;
   --color-warn-soft: #fdf3df;
   --color-ok: #2e7d32;
+  /* Panels that always carry white text (footer, hero cards, primary button):
+     separate tokens so headings may flip bright in dark mode while these
+     surfaces stay deep. Light theme: identical to deep. */
+  --color-panel: #0a3d32;
+  --color-panel-2: #0f5546;
   --font-sans: var(--font-plex), "Segoe UI", Tahoma, sans-serif;
 
   /* Elevation: soft paper shadows. */
@@ -34,6 +46,12 @@
   --animate-rise: rise var(--duration-slow) var(--ease-out-soft) both;
   --animate-fade: fade var(--duration-slow) var(--ease-out-soft) both;
   --animate-pop: pop var(--duration-fast) var(--ease-out-soft) both;
+  --animate-float: float 5.5s ease-in-out infinite alternate;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  /* Line charts draw themselves: the path carries pathLength=1 so the dash
+     offset can animate 1 -> 0 without JavaScript knowing its real length. */
+  --animate-draw-line: draw-line 1.5s var(--ease-out-soft) both;
+  --animate-fill-in: fill-in 1.6s var(--ease-out-soft) both;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
@@ -56,14 +74,100 @@
     from { stroke-dashoffset: var(--ring-circumference); }
     to { stroke-dashoffset: var(--ring-offset); }
   }
+  @keyframes draw-line {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes fill-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    from { transform: translateY(4px); }
+    to { transform: translateY(-6px); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
 }
 
+/* ---------------- Night theme: deep emerald, gold candlelight ---------------- */
+.dark {
+  --color-paper: #071310;
+  --color-surface: #0d201a;
+  --color-deep: #e1f3ea;
+  --color-deep-2: #b6d9cb;
+  --color-emerald: #2fc39d;
+  --color-emerald-strong: #57d6b4;
+  --color-emerald-soft: #10322a;
+  --color-gold: #e7c96a;
+  --color-gold-soft: #2c2410;
+  --color-gold-ink: #e7c96a;
+  --color-ink: #e8f3ee;
+  --color-muted: #93aca1;
+  --color-line: #1e3a30;
+  --color-danger: #ef8377;
+  --color-danger-soft: #3a1713;
+  --color-warn: #e5a94e;
+  --color-warn-soft: #33250d;
+  --color-ok: #6fce8e;
+  --color-panel: #0f2e23;
+  --color-panel-2: #174535;
+  --shadow-e1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-e2: 0 12px 30px -14px rgb(0 0 0 / 0.55);
+  --shadow-e3: 0 26px 64px -28px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Very fine film grain (inline SVG noise tile) blended over the theme
+   gradients, so large flat areas have depth instead of a dead flat color. */
 body {
-  background: var(--color-paper);
+  background-color: var(--color-paper);
   color: var(--color-ink);
-  /* A faint emerald wash so flat light areas are not dead flat. */
-  background-image: radial-gradient(50rem 26rem at 90% -8%, color-mix(in oklab, var(--color-emerald) 6%, transparent), transparent 60%);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.05'/></svg>"),
+    radial-gradient(52rem 30rem at 88% -10%, color-mix(in oklab, var(--color-emerald) 7%, transparent), transparent 62%),
+    radial-gradient(46rem 28rem at -8% 12%, color-mix(in oklab, var(--color-gold) 5%, transparent), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 118%, color-mix(in oklab, var(--color-deep) 5%, transparent), transparent 65%);
   background-attachment: fixed;
+}
+
+.dark body {
+  /* Night: emerald glow from above, a warm gold candle low on one side,
+     and a gentle vignette pulling the eye to the center. */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.07'/></svg>"),
+    radial-gradient(60rem 34rem at 82% -12%, color-mix(in oklab, var(--color-emerald) 14%, transparent), transparent 64%),
+    radial-gradient(44rem 26rem at -10% 22%, color-mix(in oklab, var(--color-gold) 7%, transparent), transparent 60%),
+    radial-gradient(70rem 46rem at 50% 124%, color-mix(in oklab, #05241b 55%, transparent), transparent 70%);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-gold) 30%, transparent);
+}
+
+/* Thin quiet scrollbars that follow the theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-muted) 45%, transparent) transparent;
 }
 
 /* Shared building blocks kept as plain CSS classes so pages stay readable. */
@@ -72,21 +176,57 @@ body {
   .card {
     @apply rounded-xl border border-line bg-surface p-5 shadow-e1;
   }
+  /* Night cards get a faint top sheen, like light catching a glass edge. */
+  .dark .card {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 42%);
+  }
   .card-hover {
     @apply transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-e2;
+  }
+  /* Frosted-glass surface for elements floating over imagery. */
+  .glass {
+    background: color-mix(in oklab, var(--color-surface) 78%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    @apply rounded-xl border border-line/70 shadow-e2;
+  }
+  /* Faint blueprint grid used behind hero visuals. */
+  .grid-lines {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-emerald) 16%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-emerald) 16%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(75% 75% at 50% 45%, black 28%, transparent 78%);
+    -webkit-mask-image: radial-gradient(75% 75% at 50% 45%, black 28%, transparent 78%);
   }
 
   /* --- Buttons --- */
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-deep px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-deep-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-panel px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-panel-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-60;
   }
   .btn-accent {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+    /* Dark text on gold in both themes (gold never inverts). */
+    color: #241b03;
   }
-  /* The one conversion action of the hero: gold, bold, lifted, softly glowing —
-     visually louder than every other button on the page. */
+  /* The one conversion action of the hero: liquid gold, lifted, softly glowing —
+     visually louder than every other button on the page. Text stays dark on
+     gold in both themes (gold never inverts). */
   .btn-hero {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink shadow-[0_12px_30px_-12px_rgb(201_162_39_/_0.65)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:pointer-events-none disabled:opacity-60;
+    color: #241b03;
+    background-image: linear-gradient(160deg, #e8c95c 0%, var(--color-gold) 45%, #ab861b 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 10px 26px -10px color-mix(in oklab, var(--color-gold) 75%, transparent),
+      0 2px 6px rgb(30 20 2 / 0.18);
+  }
+  .btn-hero:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 16px 38px -12px color-mix(in oklab, var(--color-gold) 85%, transparent),
+      0 3px 8px rgb(30 20 2 / 0.22);
+    filter: brightness(1.06);
   }
   /* Quiet alternative next to it, so the eye lands on the hero button first. */
   .btn-ghost {
